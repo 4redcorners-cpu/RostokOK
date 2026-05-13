@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Наталья Хромова — коуч по внутренним изменениям, ясности и опоре. Онлайн-сессии. Ознакомительная встреча бесплатно." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Наталья Хромова — коучинг" />
+  <meta property="og:description" content="Бережные онлайн-сессии для ясности, внутренней опоры и следующего шага." />
+  <meta property="og:image" content="assets/avatar.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Наталья Хромова — коучинг</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f3ea;
+      --bg-deep: #e3ead9;
+      --ink: #1c1917;
+      --ink-soft: #44403c;
+      --muted: #746d62;
+      --accent: #127c43;
+      --accent-hover: #0f5f35;
+      --moss: #244d36;
+      --clay: #8e5649;
+      --honey: #c79845;
+      --line: rgba(36, 77, 54, 0.16);
+      --card: rgba(255, 252, 247, 0.86);
+      --card-strong: #fffaf1;
+      --shadow: 0 24px 70px rgba(36, 77, 54, 0.13);
+      --shadow-tight: 0 12px 34px rgba(36, 77, 54, 0.12);
+      --radius: 12px;
+      --font-hero: "Cormorant Garamond", "Fraunces", Georgia, serif;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Newsreader", Georgia, "Times New Roman", serif;
+      --space: clamp(1rem, 3vw, 2rem);
+      --max: 72rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      background:
+        linear-gradient(90deg, rgba(17, 152, 71, 0.045) 0 1px, transparent 1px 100%) 0 0 / 4.5rem 4.5rem,
+        linear-gradient(180deg, #fbf7ef 0%, #f7efe4 42%, #edf4e8 100%);
+      text-rendering: optimizeLegibility;
+    }
+
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+
+    .wrap {
+      width: min(100% - var(--space) * 2, var(--max));
+      margin-inline: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-family: var(--font-hero);
+      font-size: 3.55rem;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0;
+      margin: 0 0 1rem;
+      max-width: 15ch;
+      text-wrap: balance;
+    }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: 0 0 1rem; text-wrap: balance; }
+    h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+
+    @media (max-width: 899px) {
+      h1 {
+        font-size: 2.55rem;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 { font-size: 2.28rem; }
+    }
+
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 1.9rem;
+      height: 1px;
+      margin-right: 0.65rem;
+      vertical-align: middle;
+      background: var(--accent);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--card-strong) 82%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) inset;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover { transform: translateY(-1px); }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      width: clamp(10.5rem, 18vw, 16rem);
+      height: auto;
+      filter: drop-shadow(0 8px 18px rgba(17, 152, 71, 0.1));
+    }
+
+    .brand-role {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .avatar {
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 2px solid color-mix(in srgb, var(--card) 70%, var(--line));
+      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.1);
+    }
+
+    .hero-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-photo {
+      position: relative;
+      margin: 0;
+      border-radius: 7rem 7rem calc(var(--radius) + 6px) calc(var(--radius) + 6px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: var(--card-strong);
+      transform: rotate(1.4deg);
+      transform-origin: center bottom;
+    }
+
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0.8rem;
+      z-index: 1;
+      border: 1px solid rgba(255, 252, 247, 0.58);
+      border-radius: 6.4rem 6.4rem 10px 10px;
+      pointer-events: none;
+    }
+
+    .avatar--hero {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      margin-inline: auto;
+      aspect-ratio: 2 / 3;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      object-position: 50% 12%;
+    }
+
+    @media (max-width: 899px) {
+      .avatar--hero {
+        max-width: 280px;
+        aspect-ratio: 2 / 3;
+      }
+    }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem 1rem;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .nav a:hover { color: var(--accent); transform: translateY(-1px); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.85rem 1.35rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fffcf7;
+      background: linear-gradient(135deg, var(--accent), var(--moss) 58%, #6b4d37);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 14px 30px rgba(36, 77, 54, 0.18);
+      transition: box-shadow 0.2s, transform 0.15s, filter 0.2s;
+    }
+
+    .btn:hover { color: #fffcf7; filter: saturate(1.08); box-shadow: 0 18px 38px rgba(36, 77, 54, 0.24); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.98); }
+    .btn--ghost {
+      background: color-mix(in srgb, var(--card-strong) 76%, transparent);
+      color: var(--accent);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .btn--ghost:hover { background: var(--card-strong); color: var(--accent-hover); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: clamp(4rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 6.5rem);
+      overflow: hidden;
+      background:
+        linear-gradient(112deg, rgba(255, 250, 241, 0.94) 0 58%, rgba(226, 237, 218, 0.82) 58% 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(128deg, transparent 0 1.25rem, rgba(17, 152, 71, 0.055) 1.25rem 1.32rem, transparent 1.32rem 3.4rem),
+        linear-gradient(90deg, transparent 0 72%, rgba(142, 86, 73, 0.08) 72% 72.25%, transparent 72.25%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: max(-8rem, -6vw);
+      bottom: 2.4rem;
+      width: 22rem;
+      height: 8rem;
+      border: 1px solid rgba(17, 152, 71, 0.18);
+      border-radius: 70% 30% 70% 30% / 55% 45% 55% 45%;
+      transform: rotate(-13deg);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .pill {
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      background: color-mix(in srgb, var(--card-strong) 72%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      box-shadow: 0 6px 18px rgba(36, 77, 54, 0.06);
+    }
+
+    .hero-aside {
+      background: color-mix(in srgb, var(--card-strong) 86%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-tight);
+    }
+
+    .hero-aside h3 { font-size: 1rem; margin-bottom: 0.75rem; }
+    .hero-aside ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.98rem; }
+
+    /* Sections */
+    section {
+      position: relative;
+      padding: clamp(3rem, 6vw, 5rem) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-intro { max-width: 42rem; margin-bottom: 2rem; }
+
+    .section-intro h2::after {
+      content: "";
+      display: block;
+      width: 4.4rem;
+      height: 0.16rem;
+      margin-top: 1rem;
+      background: linear-gradient(90deg, var(--accent), var(--honey), transparent);
+    }
+
+    section:nth-of-type(3n) {
+      background: linear-gradient(100deg, rgba(255, 250, 241, 0.42), rgba(226, 237, 218, 0.48));
+    }
+
+    #approach,
+    #session,
+    #contact {
+      background:
+        linear-gradient(90deg, rgba(17, 152, 71, 0.055) 0 1px, transparent 1px 100%) 0 0 / 3.25rem 3.25rem,
+        linear-gradient(180deg, rgba(255, 252, 247, 0.48), rgba(239, 246, 234, 0.74));
+    }
+
+    .cards {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+
+    @media (min-width: 760px) {
+      .cards .card:nth-child(even) { margin-top: 0.65rem; }
+      .pricing .price-card:nth-child(2) { margin-top: -0.65rem; }
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) inset;
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0.28rem;
+      background: linear-gradient(180deg, var(--accent), var(--honey));
+      opacity: 0.7;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow);
+      border-color: color-mix(in srgb, var(--accent) 25%, var(--line));
+      transform: translateY(-3px);
+    }
+
+    .card strong { color: var(--ink); font-family: var(--font-display); }
+
+    .list-check {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .list-check li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .list-check li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.65;
+    }
+
+    .list-check li:nth-child(3n)::before { background: var(--clay); }
+    .list-check li:nth-child(3n + 2)::before { background: var(--honey); }
+
+    .quotes {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 700px) {
+      .quotes { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    blockquote {
+      position: relative;
+      margin: 0;
+      padding: 1.45rem 1.45rem 1.35rem 3.2rem;
+      background: linear-gradient(135deg, rgba(255, 252, 247, 0.92), rgba(226, 237, 218, 0.54));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-style: italic;
+      color: var(--ink-soft);
+      box-shadow: var(--shadow-tight);
+    }
+
+    blockquote::before {
+      content: "“";
+      position: absolute;
+      left: 1rem;
+      top: 0.4rem;
+      font-family: var(--font-hero);
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.5;
+    }
+
+    .small-print {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      max-width: 40rem;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .steps li {
+      position: relative;
+      padding: 1.25rem 1.25rem 1.25rem 4rem;
+      background: color-mix(in srgb, var(--card-strong) 86%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-tight);
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--accent);
+      color: #fffaf1;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0.45rem rgba(17, 152, 71, 0.1);
+    }
+
+    .pricing {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    .price-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 252, 247, 0.94), rgba(226, 237, 218, 0.56));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-tight);
+    }
+
+    .price-card::after {
+      content: "";
+      position: absolute;
+      right: -2.5rem;
+      top: -2.5rem;
+      width: 7rem;
+      height: 7rem;
+      border: 1px solid rgba(17, 152, 71, 0.16);
+      transform: rotate(28deg);
+    }
+
+    .price-card .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .price { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--moss); }
+
+    details {
+      background: color-mix(in srgb, var(--card-strong) 86%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 1.25rem;
+      margin-bottom: 0.65rem;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) inset;
+    }
+
+    summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--ink);
+      padding: 1rem 0;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      float: right;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details .faq-a {
+      padding-bottom: 1rem;
+      font-size: 1rem;
+      color: var(--ink-soft);
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-strip a { font-weight: 500; }
+
+    .notice {
+      max-width: 44rem;
+      padding: 1.35rem 1.5rem;
+      background: linear-gradient(135deg, rgba(255, 252, 247, 0.92), rgba(226, 237, 218, 0.58));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-tight);
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-family: var(--font-display);
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: rgba(255, 250, 241, 0.65);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-logo {
+      width: 12rem;
+      max-width: 100%;
+      margin-bottom: 0.25rem;
+    }
+
+    .cta-row { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes breathe-leaf {
+      0%, 100% { transform: rotate(-13deg) translateY(0); }
+      50% { transform: rotate(-10deg) translateY(-6px); }
+    }
+
+    .hero-grid > div:first-child {
+      animation: rise-in 0.75s ease both;
+    }
+
+    .hero-rail {
+      animation: rise-in 0.85s 0.12s ease both;
+    }
+
+    .hero::after {
+      animation: breathe-leaf 7s ease-in-out infinite;
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      .nav-wrap {
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.5rem 0 0;
+      }
+      .nav-wrap.is-open { display: flex; }
+      .nav { flex-direction: column; align-items: flex-start; width: 100%; }
+      .brand-logo { width: clamp(10rem, 54vw, 13rem); }
+      .hero { background: linear-gradient(180deg, rgba(255, 250, 241, 0.94), rgba(226, 237, 218, 0.5)); }
+      .hero-photo { transform: none; border-radius: 4.5rem 4.5rem calc(var(--radius) + 6px) calc(var(--radius) + 6px); }
+      .cards .card:nth-child(even),
+      .pricing .price-card:nth-child(2) { margin-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .card, .brand, .nav a { transition: none; }
+      .btn:hover, .card:hover, .brand:hover, .nav a:hover { transform: none; }
+      .hero-grid > div:first-child,
+      .hero-rail,
+      .hero::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-text">
+          <picture>
+            <source srcset="assets/rostokok-logo.webp" type="image/webp" />
+            <img class="brand-logo" src="assets/rostokok-logo-trimmed.png" alt="Росток Коуча" width="980" height="391" decoding="async" />
+          </picture>
+          <span class="brand-role">Коуч по внутренним изменениям, ясности и опоре</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navWrap">Меню</button>
+      <div class="nav-wrap" id="navWrap">
+        <nav aria-label="Основное меню">
+          <ul class="nav">
+            <li><a href="#trust">Обо мне</a></li>
+            <li><a href="#topics">С чем помогаю</a></li>
+            <li><a href="#session">Как проходит сессия</a></li>
+            <li><a href="#audience">Для кого</a></li>
+            <li><a href="#ethics">Важно</a></li>
+            <li><a href="#pricing">Стоимость</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Коучинг</p>
+          <h1>Когда внутри запутанно, важно не оставаться с этим в одиночку</h1>
+          <p>Я помогаю бережно разобраться в себе, увидеть ситуацию яснее и найти внутреннюю опору для следующего шага — без давления, оценок и готовых советов.</p>
+          <div class="trust-pills">
+            <span class="pill">Бережное сопровождение</span>
+            <span class="pill">Пространство без осуждения</span>
+            <span class="pill">Онлайн-сессии в удобное время</span>
+          </div>
+          <a class="btn" href="#contact">Записаться на ознакомительную сессию</a>
+        </div>
+        <div class="hero-rail">
+          <figure class="hero-photo">
+            <picture>
+              <source
+                srcset="assets/avatar-340.webp 340w, assets/avatar.webp 680w"
+                sizes="(max-width: 899px) 280px, 340px"
+                type="image/webp"
+              />
+              <img
+                class="avatar avatar--hero"
+                src="assets/avatar.png"
+                alt="Наталья Хромова"
+                width="682"
+                height="1023"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </picture>
+          </figure>
+          <aside class="hero-aside" aria-labelledby="hero-trust-title">
+            <h3 id="hero-trust-title">О формате</h3>
+            <ul>
+              <li>Обучаюсь по программе профессионального коучинга ICU</li>
+              <li>Веду практику коуч-сессий</li>
+              <li>Работаю онлайн, офлайн — по договорённости</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Можно прийти не только с целью, но и с внутренним тупиком</h2>
+          <p>Коуч-сессия подойдёт, если сейчас внутри много напряжения, неясности или ощущение, что ты ходишь по кругу и не можешь понять, куда двигаться дальше.</p>
+        </div>
+        <div class="cards">
+          <div class="card">внутренние затыки и самосаботаж</div>
+          <div class="card">тупиковая ситуация, где не видно выхода</div>
+          <div class="card">конфликт с близким человеком</div>
+          <div class="card">кризисный или эмоционально тяжёлый период</div>
+          <div class="card">усталость, потеря опоры, внутренний шум</div>
+          <div class="card">желание лучше понять себя и свои реакции</div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn--ghost" href="#contact">Записаться на ознакомительную сессию →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="audience">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Этот формат для тех, кто хочет не просто выговориться, а действительно разобраться в себе, наметить цель и первые шаги на пути к ней</h2>
+          <p>Чаще всего ко мне приходят люди, которые устали держать всё внутри, запутались в своих мыслях, не могут принять решение или чувствуют, что им нужна опора и ясность. Это может быть человек в непростом жизненном периоде, в эмоциональной перегрузке или в точке внутренних перемен. Но который точно хочет как-то по-другому.</p>
+        </div>
+        <h3 class="eyebrow" style="letter-spacing:0.08em;">Это про меня, если</h3>
+        <ul class="list-check" style="max-width:40rem;">
+          <li>тебе трудно понять, чего ты хочешь на самом деле</li>
+          <li>внутри много мыслей, но нет ясности</li>
+          <li>ты устал(а) от повторяющихся внутренних кругов</li>
+          <li>хочешь посмотреть на ситуацию глубже</li>
+          <li>тебе важна бережность, а не набор советов</li>
+          <li>хочется получить результат сессии, а не пустой разговор</li>
+          <li>ты готов(а) к честному контакту с собой</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn--ghost" href="#contact">Записаться на ознакомительную сессию →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Без громких обещаний. С вниманием, включённостью и уважением к твоему пути</h2>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <strong>Обучаюсь профессиональному коучингу</strong>
+            <p>Это значит, что я опираюсь на структуру и профессиональный подход, а не на случайные советы.</p>
+          </div>
+          <div class="card">
+            <strong>Веду практику коуч-сессий</strong>
+            <p>Умею удерживать внимание на человеке, его состоянии и сути запроса.</p>
+          </div>
+          <div class="card">
+            <strong>Работаю бережно</strong>
+            <p>Без давления, осуждения и попыток навязать «правильное» решение.</p>
+          </div>
+          <div class="card">
+            <strong>Помогаю увидеть ситуацию по-новому</strong>
+            <p>Чтобы из внутреннего тупика появился следующий реальный шаг.</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn--ghost" href="#contact">Записаться на ознакомительную сессию →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Я не даю готовые ответы — я помогаю тебе услышать свои</h2>
+          <p>Моя задача — не учить тебя жизни, а создать пространство, в котором становится яснее: что с тобой происходит, что тебе мешает и куда тебе действительно хочется двигаться.</p>
+        </div>
+        <ul class="list-check" style="max-width:42rem;">
+          <li>задаю вопросы, которые помогают посмотреть шире</li>
+          <li>помогаю распутать внутренние противоречия</li>
+          <li>не давлю и не тороплю</li>
+          <li>не оцениваю и не навязываю мнение</li>
+          <li>держу фокус на твоём запросе</li>
+          <li>помогаю прийти к своему, а не чужому решению</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Записаться на ознакомительную сессию</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="before">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Обычно ко мне приходят не в идеальной точке, а тогда, когда внутри уже стало тесно</h2>
+          <p>Часто это состояние, когда вроде бы надо что-то менять, но непонятно как. Когда внутри много мыслей, усталости, сомнений или тяжёлых чувств, а ясности всё нет.</p>
+        </div>
+        <div class="quotes">
+          <blockquote>«Я не понимаю, что со мной происходит»</blockquote>
+          <blockquote>«Я хожу по кругу»</blockquote>
+          <blockquote>«Мне трудно принять решение»</blockquote>
+          <blockquote>«Я устал(а) всё держать в себе»</blockquote>
+          <blockquote>«Мне нужна опора»</blockquote>
+          <blockquote>«Хочу разобраться, а не просто ещё раз всё прокрутить в голове»</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="after">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>После сессии обычно становится спокойнее, яснее и понятнее, куда двигаться дальше</h2>
+          <p>Что человек может унести с собой:</p>
+        </div>
+        <ul class="list-check" style="max-width:40rem;">
+          <li>больше ясности в своей ситуации</li>
+          <li>снижение внутреннего шума</li>
+          <li>понимание, что именно мешает</li>
+          <li>ощущение опоры на себя</li>
+          <li>более спокойный взгляд на происходящее</li>
+          <li>следующий конкретный шаг</li>
+        </ul>
+        <p class="small-print">Я не обещаю мгновенных изменений жизни. Но одна сессия уже может помочь остановиться, увидеть главное и выйти из внутреннего круговорота мыслей.</p>
+        <div class="cta-row">
+          <a class="btn btn--ghost" href="#contact">Записаться на ознакомительную сессию →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="doubts">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Если тебе тревожно или непонятно, стоит ли записываться — это нормально</h2>
+          <p>На встречу не нужно приходить «подготовленным» или идеально понимать, что с тобой. Можно начать с того, что есть сейчас: с путаницы, напряжения, тупика, усталости или простого ощущения «мне тяжело».</p>
+        </div>
+        <div class="cards">
+          <div class="card">«А вдруг мне это не поможет»</div>
+          <div class="card">«У меня нет чёткого запроса»</div>
+          <div class="card">«Я не умею говорить о себе»</div>
+          <div class="card">«Меня будут оценивать»</div>
+          <div class="card">«Мне начнут давать советы сверху»</div>
+          <div class="card">«Это будет просто разговор ни о чём»</div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn--ghost" href="#contact">Записаться на ознакомительную сессию →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="session">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Спокойный и понятный формат без лишнего напряжения</h2>
+        </div>
+        <ol class="steps">
+          <li>Ты пишешь мне и коротко описываешь, что тебя сейчас волнует</li>
+          <li>Мы договариваемся о времени встречи</li>
+          <li>Проводим сессию онлайн</li>
+          <li>Разбираем запрос, состояние и то, что сейчас действительно важно</li>
+          <li>В конце фиксируем, к каким мыслям, выводам или шагам ты пришёл(пришла)</li>
+        </ol>
+        <div class="cards" style="margin-top:1.5rem;">
+          <div class="card"><strong>Длительность</strong><p>Ознакомительная встреча — 30 минут. Индивидуальная сессия — 60 минут. Пакет — от 4 до 12 сессий.</p></div>
+          <div class="card"><strong>Где проходит</strong><p>Онлайн в удобном мессенджере или видеосервисе. Конкретный канал согласуем при записи.</p></div>
+          <div class="card"><strong>Офлайн</strong><p>Возможен по договорённости.</p></div>
+          <div class="card"><strong>Без чёткого запроса</strong><p>Можно прийти и начать с того состояния, которое есть сейчас.</p></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn--ghost" href="#contact">Записаться на ознакомительную сессию →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ethics">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Важно понимать границы формата</h2>
+          <p>Коучинг помогает прояснять запрос, видеть варианты и находить следующий шаг. Это не психотерапия, не медицинская помощь и не кризисная служба.</p>
+        </div>
+        <div class="cards">
+          <div class="card"><strong>Конфиденциальность</strong><p>Содержание сессии остаётся между нами, кроме случаев, когда есть риск причинения вреда себе или другим.</p></div>
+          <div class="card"><strong>Без диагнозов и лечения</strong><p>Я не ставлю диагнозы, не назначаю лечение и не заменяю специалиста с медицинской или психологической квалификацией.</p></div>
+          <div class="card"><strong>Ответственный выбор</strong><p>Если состояние острое, небезопасное или требует срочной помощи, лучше обратиться к профильному специалисту или в экстренную службу.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Понятный формат и прозрачная стоимость</h2>
+        </div>
+        <div class="pricing">
+          <div class="price-card">
+            <span class="tag">Ознакомительная встреча</span>
+            <p>Чтобы познакомиться, понять запрос и почувствовать, подходит ли тебе этот формат.</p>
+            <p class="price">Бесплатно</p>
+            <p class="small-print" style="margin:0;">30 минут</p>
+          </div>
+          <div class="price-card">
+            <span class="tag">Индивидуальная сессия</span>
+            <p>Работа с одним конкретным запросом.</p>
+            <p class="price">2&nbsp;500 ₽</p>
+            <p class="small-print" style="margin:0;">60 минут · оплата переводом на карту Сбер или Т-Банк</p>
+          </div>
+          <div class="price-card">
+            <span class="tag">Пакет встреч</span>
+            <p>Если нужен более глубокий процесс сопровождения (от 4 до 12 сессий).</p>
+            <p class="price">По договорённости</p>
+          </div>
+        </div>
+        <p class="small-print" style="margin-top:1.5rem;">В формат сессии входит: уточнение/формулирование цели, прояснение реальности, исследование возможностей, формулирование первых шагов.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Записаться на ознакомительную сессию</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Частые вопросы перед первой сессией</h2>
+        </div>
+        <details>
+          <summary>С чем можно прийти на сессию?</summary>
+          <div class="faq-a">С внутренним тупиком, напряжением, запросом на ясность, отношениями, кризисным периодом — см. блок «С чем можно прийти» на странице. Не обязательно иметь сформулированную «цель в одном предложении».</div>
+        </details>
+        <details>
+          <summary>Можно ли без чёткого запроса?</summary>
+          <div class="faq-a">Да. Можно начать с путаницы, усталости или ощущения, что «что-то не так» — вместе проясняем, что важно сейчас.</div>
+        </details>
+        <details>
+          <summary>Чем коучинг отличается от совета или дружеского разговора?</summary>
+          <div class="faq-a">В фокусе — твой запрос и твоя ясность; я не даю готовых решений «сверху», а помогаю через вопросы и структуру сессии услышать себя и следующий шаг.</div>
+        </details>
+        <details>
+          <summary>Это онлайн или офлайн?</summary>
+          <div class="faq-a">Онлайн; офлайн возможен по договорённости.</div>
+        </details>
+        <details>
+          <summary>Сколько длится встреча?</summary>
+          <div class="faq-a">Ознакомительная — 30 минут, индивидуальная сессия — 60 минут.</div>
+        </details>
+        <details>
+          <summary>Сколько сессий обычно нужно?</summary>
+          <div class="faq-a">Зависит от запроса; возможен как разовый формат, так и пакет от 4 до 12 встреч — условия пакета обсуждаются индивидуально.</div>
+        </details>
+        <details>
+          <summary>Как понять, подойдёт ли мне такой формат?</summary>
+          <div class="faq-a">На бесплатной ознакомительной встрече можно познакомиться, обозначить запрос и почувствовать, комфортно ли тебе в этом контакте.</div>
+        </details>
+        <details>
+          <summary>Что, если мне сложно открываться сразу?</summary>
+          <div class="faq-a">Это нормально. Темп и формулировки подстраиваются под тебя; важна бережность, а не «сразу всё рассказать».</div>
+        </details>
+        <details>
+          <summary>Коучинг заменяет психолога или врача?</summary>
+          <div class="faq-a">Нет. Коучинг не является психотерапией, медицинской помощью или кризисным консультированием. Если нужна диагностика, лечение или срочная поддержка, лучше обратиться к профильному специалисту.</div>
+        </details>
+        <div class="cta-row">
+          <a class="btn btn--ghost" href="#contact">Записаться на ознакомительную сессию →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Если тебе сейчас важно разобраться в себе и своей ситуации — можно начать с первого разговора</h2>
+          <p>Без давления, без необходимости сразу всё понимать и без ожидания, что ты должен(должна) прийти с идеально сформулированным запросом. Можно просто начать с того, что есть сейчас.</p>
+        </div>
+        <div class="trust-pills">
+          <span class="pill">бережное сопровождение</span>
+          <span class="pill">новый взгляд на ситуацию</span>
+          <span class="pill">больше ясности и внутренней опоры</span>
+          <span class="pill">понятный первый шаг без лишнего напряжения</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="#contact-form">Записаться на ознакомительную сессию</a>
+        </div>
+        <div id="contact-form" class="notice" style="margin-top:2rem;">
+          <h3 style="margin-bottom:0.75rem;">Контакты</h3>
+          <p>Каналы для записи готовятся к публикации. После добавления реального Telegram, MAX, телефона или формы все кнопки на странице будут вести сюда.</p>
+          <div class="contact-strip">
+            <span>Telegram</span>
+            <span>MAX</span>
+            <span>Телефон</span>
+          </div>
+          <p style="margin-top:1rem;font-size:0.95rem;">Формат работы: онлайн / офлайн по договорённости.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <picture>
+          <source srcset="assets/rostokok-logo.webp" type="image/webp" />
+          <img class="brand-logo footer-logo" src="assets/rostokok-logo-trimmed.png" alt="Росток Коуча" width="980" height="391" loading="lazy" decoding="async" />
+        </picture>
+        Коуч по внутренним изменениям, ясности и опоре
+      </div>
+      <div>
+        <a href="#contact">Контакты</a>
+        ·
+        <a href="privacy.html">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Наталья Хромова",
+      "jobTitle": "Коуч",
+      "description": "Коуч по внутренним изменениям, ясности и опоре. Онлайн-сессии и ознакомительная встреча.",
+      "image": "assets/avatar.png",
+      "knowsAbout": ["коучинг", "ясность", "внутренняя опора", "самоисследование"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("navToggle");
+      var wrap = document.getElementById("navWrap");
+      if (!toggle || !wrap) return;
+      toggle.addEventListener("click", function () {
+        var open = wrap.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      wrap.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (window.matchMedia("(max-width: 900px)").matches) {
+            wrap.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
